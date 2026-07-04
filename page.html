@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no"
+    />
+    <title>Breathe</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#776C40" />
+  </head>
+  <body>
+    <div class="phone">
+      <!-- HOME SCREEN -->
+      <div class="screen active" id="screen-home">
+        <div class="top-row">
+          <div class="streak-badge">
+            🔥 <span id="streak-count">0</span> days
+          </div>
+          <audio id="calm-audio" loop autoplay playsinline preload="auto">
+            <source src="./leberch-calm-soft-262897.mp3" type="audio/mpeg" />
+          </audio>
+          <button
+            class="sound-toggle"
+            id="sound-toggle"
+            title="Toggle calming sound"
+          >
+            🔊
+          </button>
+        </div>
+
+        <div class="title-block">
+          <h1>Breathe</h1>
+          <p>Take a moment to rest</p>
+        </div>
+
+        <div class="mood-section">
+          <p class="mood-label">Today felt like</p>
+          <div class="mood-row" id="mood-row">
+            <button class="mood-btn" data-mood="1">😔</button>
+            <button class="mood-btn" data-mood="2">😕</button>
+            <button class="mood-btn" data-mood="3">😐</button>
+            <button class="mood-btn" data-mood="4">🙂</button>
+            <button class="mood-btn" data-mood="5">😊</button>
+          </div>
+        </div>
+
+        <div class="pattern-list">
+          <div class="pattern-card" data-pattern="box">
+            <div>
+              <p class="name">Box breathing</p>
+              <p class="desc">Steady and controlled</p>
+            </div>
+            <span class="arrow">→</span>
+          </div>
+          <div class="pattern-card" data-pattern="478">
+            <div>
+              <p class="name">4-7-8 breathing</p>
+              <p class="desc">Let everything go</p>
+            </div>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+
+        <div class="progress-link" id="go-progress">View your progress →</div>
+      </div>
+
+      <!-- BREATHING SESSION SCREEN -->
+      <div class="screen" id="screen-session">
+        <div class="session-top">
+          <span id="session-pattern-name">Box breathing</span>
+          <button class="end-btn" id="end-session">✕</button>
+        </div>
+        <div class="session-center">
+          <div class="circle-outer" id="circle-outer">
+            <div class="circle-inner">
+              <div class="phase" id="phase-label">Breathe in</div>
+              <div class="count" id="count-label">4</div>
+            </div>
+          </div>
+          <div class="dots" id="phase-dots"></div>
+        </div>
+        <div class="cycle-label" id="cycle-label">Cycle 1 of 4</div>
+      </div>
+
+      <!-- POST-SESSION CHECK-IN -->
+      <div class="screen" id="screen-checkin">
+        <div class="title-block" style="margin-top: 60px">
+          <h1 style="font-size: 22px">Nicely done</h1>
+          <p>How do you feel now?</p>
+        </div>
+        <div
+          class="mood-row"
+          id="post-mood-row"
+          style="padding: 0 4px; font-size: 14px"
+        >
+          <button class="mood-btn" data-mood="1">😔</button>
+          <button class="mood-btn" data-mood="2">😕</button>
+          <button class="mood-btn" data-mood="3">😐</button>
+          <button class="mood-btn" data-mood="4">🙂</button>
+          <button class="mood-btn" data-mood="5">😊</button>
+        </div>
+        <div class="checkin-box">
+          <button class="done-btn" id="checkin-done">Done</button>
+        </div>
+      </div>
+
+      <!-- PROGRESS SCREEN -->
+      <div class="screen" id="screen-progress">
+        <div class="progress-header">
+          <h2>Your progress</h2>
+          <div class="best-badge">🏆 Best <span id="best-streak">0</span></div>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-swatch" style="background: #9fcb9a"></div>
+            Calm day
+          </div>
+          <div class="legend-item">
+            <div class="legend-swatch" style="background: #e0a96d"></div>
+            Used app
+          </div>
+          <div class="legend-item">
+            <div class="legend-swatch" style="border: 1px dashed #dac058"></div>
+            No check-in
+          </div>
+        </div>
+        <div class="back-link" id="back-home">← Back to home</div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
